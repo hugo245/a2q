@@ -38,6 +38,36 @@ button{font:inherit;color:inherit}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .btn.alt{background:var(--cream)}
+/* playful motion */
+h1.d{display:flex;gap:.02em;cursor:default;user-select:none}
+h1.d span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.8,.5,1);animation:pop-in .7s cubic-bezier(.34,1.7,.5,1) both;animation-delay:calc(var(--i)*.09s + .1s)}
+h1.d span:hover{transform:translateY(-14px) scale(1.14) rotate(var(--rot,-6deg))}
+h1.d:hover span:not(:hover){transform:scale(.96)}
+@keyframes pop-in{from{opacity:0;transform:translateY(40px) scale(.5) rotate(-10deg)}}
+.btn:active,.tab:active,.way:active{scale:.96}
+.card .pic img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pic img{transform:scale(1.06)}
+.card:active{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.way:hover .ico{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{25%{rotate:-12deg}75%{rotate:12deg}}
+h2.d{transition:transform .35s cubic-bezier(.34,1.8,.5,1);transform-origin:left center}
+h2.d:hover{transform:scale(1.04) rotate(-1deg)}
+.contact h2.d{transform-origin:center}
+.line b{animation:nudge 1.6s ease-in-out infinite}
+.cmp.touched .line b{animation:none}
+@keyframes nudge{50%{transform:scale(1.15)}}
+.snd{position:fixed;right:18px;bottom:18px;z-index:8;width:50px;height:50px;border-radius:14px;cursor:pointer;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.snd:hover{transform:translate(-2px,-2px) rotate(-4deg)}
+.snd:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.snd svg{width:24px;height:24px}
+.snd .off{display:none}.snd[aria-pressed="false"] .on{display:none}.snd[aria-pressed="false"] .off{display:block}
+.btn,.tab,.way,.card,.ib,.snd,.switch button,.thumbs button{transition:transform .45s cubic-bezier(.34,1.9,.5,1),box-shadow .2s,scale .45s cubic-bezier(.34,1.9,.5,1),background .15s,opacity .4s}
+.btn:active,.tab:active,.way:active,.card:active,.ib:active,.snd:active,.switch button:active,.thumbs button:active{scale:.93;transition-duration:.05s}
+.line b{transition:transform .45s cubic-bezier(.34,1.9,.5,1),box-shadow .2s}
+.cmp.grabbing .line b{transform:scale(1.32);box-shadow:0 0 0 6px rgba(255,201,60,.35);transition-duration:.12s}
+.spark{position:fixed;width:20px;height:20px;pointer-events:none;z-index:20;animation:spark 1s ease-out forwards}
+.spark svg{display:block;width:100%;height:100%}
+@keyframes spark{0%{transform:scale(.3);opacity:1}35%{transform:translate(calc(var(--dx)*.7),calc(var(--dy)*.7)) scale(1.15) rotate(70deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(170deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* hero */
@@ -67,13 +97,15 @@ h1{margin:10px 0 18px;font-size:clamp(120px,15vw,220px);line-height:.9;color:var
 .frame{position:relative;background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;width:100%;max-width:560px;justify-self:center}
 .cmp{--p:0;position:relative;aspect-ratio:685/716;margin:26px 26px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.cmp .tex{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
-.cmp.glide .tex,.cmp.glide .line{transition:clip-path .9s ease-in-out,left .9s ease-in-out}
+.cmp .tex{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0);will-change:clip-path;transform:translateZ(0)}
+.cmp img{-webkit-user-drag:none;user-select:none}
 .line{position:absolute;top:-26px;bottom:0;left:calc(var(--p)*1%);width:0;pointer-events:none}
 .line::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--ink)}
 .line b{position:absolute;top:50%;left:0;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--hay);border:3px solid var(--ink);display:grid;place-items:center;color:var(--ink)}
 .line b svg{width:24px;height:24px}
-.cmp input{position:absolute;inset:-26px -26px 0;width:calc(100% + 52px);height:calc(100% + 26px);margin:0;opacity:0;cursor:ew-resize}
+.cmp{cursor:ew-resize}
+.cmp input{position:absolute;left:0;bottom:0;width:100%;height:24px;margin:0;opacity:0;pointer-events:none}
+.cmp:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:6px;border-radius:12px}
 .frame-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--cream);border-top:4px solid var(--ink);color:var(--ink)}
 .frame-bar strong{font-weight:800}
 .switch{display:flex;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
@@ -282,6 +314,8 @@ dialog[open]{animation:fade .2s ease-out}
   <button class="ib v-next" id="v-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound effects"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+
 
 <script>
 {
@@ -293,19 +327,67 @@ const full = n => 'img/' + n + '.webp', small = n => 'img/' + n + '-t.webp';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('yr').textContent = new Date().getFullYear();
 
-/* clay -> textured */
-const cmp = $('cmp'), range = $('reveal'), sw = [...document.querySelectorAll('.switch button')];
-let touched = false;
-function setP(v, glide){
-  cmp.classList.toggle('glide', !!glide);
-  cmp.style.setProperty('--p', v); range.value = v;
-  sw[0].setAttribute('aria-pressed', v < 50); sw[1].setAttribute('aria-pressed', v >= 50);
+/* clay -> textured: the handle has a little weight to it (spring), clicks like a dial, and clunks at the ends */
+const cmp = $('cmp'), range = $('reveal'), sw = [...document.querySelectorAll('.switch button')], frame = document.querySelector('.frame');
+const coarse = matchMedia('(pointer:coarse)').matches && 'vibrate' in navigator;
+let touched = false, target = 0, pos = 0, vel = 0, raf = 0, lastDet = 0, lastDetT = 0, edge = 'lo';
+// hide the "drag me!" label only after the drag ends (changing it mid-drag makes Chrome drop the drag)
+const hideLabel = () => { if(touched) $('drag').style.opacity = 0; };
+const touch = () => { if(!touched){ touched = true; cmp.classList.add('touched'); } };
+
+function draw(){
+  cmp.style.setProperty('--p', pos.toFixed(2));
+  sw[0].setAttribute('aria-pressed', target < 50); sw[1].setAttribute('aria-pressed', target >= 50);
 }
-const touch = () => { if(!touched){ touched = true; $('drag').style.opacity = 0; } };
-range.addEventListener('input', () => { touch(); setP(+range.value); });
-sw.forEach(b => b.onclick = () => { touch(); setP(+b.dataset.to, true); });
-setP(0);
-if(!calm) setTimeout(() => { if(!touched){ setP(35, true); setTimeout(() => { if(!touched) setP(0, true); }, 1100); } }, 900);
+function sparks(){
+  if(calm) return;
+  const k = cmp.getBoundingClientRect(), cols = ['#FFC93C','#FF86B4','#5FD3C9','#8BCB4F','#FFFFFF'];
+  for(let i = 0; i < 12; i++){
+    const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+    s.className = 'spark';
+    s.style.left = (k.right - 8) + 'px'; s.style.top = (k.top + k.height / 2 - 8) + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    s.innerHTML = `<svg viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="${cols[i % cols.length]}" stroke="#2A1430" stroke-width="1.4"/></svg>`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+  }
+}
+function bump(){ if(calm) return; const kb = cmp.querySelector('.line b'); kb.animate([{scale:'1'},{scale:'1.45'},{scale:'.92'},{scale:'1'}], {duration:420, easing:'ease-out'}); frame.animate([{boxShadow:'10px 10px 0 var(--ink)'},{boxShadow:'14px 14px 0 var(--ink)'},{boxShadow:'10px 10px 0 var(--ink)'}], {duration:360, easing:'ease-out'}); }
+function feel(){
+  const det = Math.floor(pos / 2.5), now = performance.now();
+  if(det !== lastDet){ lastDet = det; if(now - lastDetT > 18){ lastDetT = now; Sfx.detent(Math.abs(vel)); if(touched && coarse) try{ navigator.vibrate(3); }catch{} } }
+  if(pos >= 99.6 && edge !== 'hi'){ edge = 'hi'; if(touched){ Sfx.clunk(); bump(); sparks(); } }
+  else if(pos <= 0.4 && edge !== 'lo'){ edge = 'lo'; if(touched){ Sfx.clunk(); bump(); } }
+  else if(pos > 3 && pos < 97) edge = null;
+}
+function tick(){
+  vel = (vel + (target - pos) * 0.17) * 0.7; pos += vel;
+  if(Math.abs(target - pos) < 0.04 && Math.abs(vel) < 0.04){ pos = target; vel = 0; }
+  pos = Math.max(0, Math.min(100, pos));
+  draw(); feel();
+  raf = (pos !== target || vel) ? requestAnimationFrame(tick) : 0;
+}
+function setT(v, fromDrag){
+  target = Math.max(0, Math.min(100, +v)); if(!fromDrag) range.value = target;
+  if(calm){ pos = target; vel = 0; draw(); return; }
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+// keyboard still works through the (invisible) range input
+range.addEventListener('input', () => { touch(); hideLabel(); setT(range.value, true); });
+// mouse and touch: our own drag, so every browser behaves the same
+const dragging = () => cmp.classList.contains('grabbing');
+function follow(e){ const r = cmp.getBoundingClientRect(); setT((e.clientX - r.left) / r.width * 100); }
+cmp.addEventListener('pointerdown', e => {
+  if(e.button !== 0) return;
+  touch(); cmp.classList.add('grabbing');
+  try{ cmp.setPointerCapture(e.pointerId); }catch{}
+  follow(e); e.preventDefault();
+});
+cmp.addEventListener('pointermove', e => { if(dragging()) follow(e); });
+const endDrag = () => { if(!dragging()) return; cmp.classList.remove('grabbing'); hideLabel(); };
+['pointerup','pointercancel','lostpointercapture'].forEach(ev => cmp.addEventListener(ev, endDrag));
+sw.forEach(b => b.onclick = () => { touch(); hideLabel(); setT(b.dataset.to); });
+draw();
+if(!calm) setTimeout(() => { if(!touched){ setT(35); setTimeout(() => { if(!touched) setT(0); }, 1000); } }, 900);
 
 /* grid */
 const grid = $('grid');
@@ -366,11 +448,105 @@ dlg.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true
 dlg.addEventListener('touchend', e => { if(sx === null || cur < 0) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
 $('sheet').onclick = () => openViewer(-1);
 
+/* sound effects: soft "creamy" keyboard thocks, made in the browser (no files) */
+const Sfx = (() => {
+  let ctx = null, out = null, noise = null, on = true, lastHover = 0;
+  try{ on = localStorage.getItem('a2q-sound') !== 'off'; }catch{}
+  function build(){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4;
+    const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 5200; warm.Q.value = 0.5;
+    out = ctx.createGain(); out.gain.value = 1; out.connect(warm).connect(comp).connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate * 0.25, ctx.sampleRate);
+    const d = noise.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const unlock = () => { if(!ctx){ try{ build(); }catch{ return; } } if(ctx.state === 'suspended') ctx.resume(); };
+  addEventListener('pointerdown', unlock, {passive:true}); addEventListener('keydown', unlock);
+  const ok = () => on && ctx && ctx.state === 'running';
+  const jit = (v, r) => v * (1 - r + Math.random() * r * 2);
+  function burst(t, type, freq, q, vol, dur){
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; s.playbackRate.value = jit(1, .1);
+    f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.0015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 0.1); s.stop(t + dur + 0.02);
+  }
+  function thump(t, f, vol, dur){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.02);
+  }
+  // one keystroke: muted body + low thump + a whisper of click on top
+  function key(size = 1, vol = 1, delay = 0){
+    if(!ok()) return;
+    const t = ctx.currentTime + delay, p = jit(1, .06) / size, v = jit(vol, .12);
+    burst(t, 'bandpass', 420 * p, 3.2, 0.22 * v, 0.045 * size);
+    thump(t, 170 * p, 0.16 * v, 0.05 * size);
+    burst(t, 'highpass', 3200, 0.7, 0.025 * v, 0.006);
+  }
+  return {
+    get on(){ return on; },
+    set on(v){ on = v; try{ localStorage.setItem('a2q-sound', v ? 'on' : 'off'); }catch{} },
+    tick: () => { const now = performance.now(); if(now - lastHover < 60) return; lastHover = now; key(0.75, 0.32); },
+    pop: () => { key(1, 1); key(0.8, 0.35, 0.075); },
+    note: () => { key(1.35, 0.9); key(1.1, 0.3, 0.09); },
+    blip: () => { key(0.9, 0.8); key(0.75, 0.3, 0.06); },
+    slide: p => key(0.62 + (1 - p / 100) * 0.12, 0.38),
+    ding: () => { key(1, 0.85); key(1, 0.85, 0.09); },
+    open: () => key(1.5, 1),
+    close: () => key(1.3, 0.6),
+    down: (size = 1) => key(size, 0.95),
+    up: (size = 1) => key(size * 0.78, 0.34),
+    detent: speed => key(0.56, Math.max(0.16, Math.min(0.42, 0.16 + speed * 0.09))),
+    clunk: () => { key(1.6, 1.05); key(1.15, 0.35, 0.06); },
+    patter: n => { for(let i = 0; i < n; i++) key(0.6, 0.22, i * 0.032); },
+    unlock
+  };
+})();
+const fineHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const sndBtn = $('snd');
+sndBtn.setAttribute('aria-pressed', Sfx.on);
+sndBtn.addEventListener('click', () => { Sfx.unlock(); Sfx.on = !Sfx.on; sndBtn.setAttribute('aria-pressed', Sfx.on); });
+/* name letters: each one plays a note */
+const h1 = document.querySelector('h1.d'), notes = [523.25, 659.25, 783.99];
+h1.setAttribute('aria-label', h1.textContent);
+h1.innerHTML = [...h1.textContent].map((ch, i) => `<span aria-hidden="true" style="--i:${i};--rot:${[-7, 5, -4][i % 3]}deg">${esc(ch)}</span>`).join('');
+h1.querySelectorAll('span').forEach((s, i) => {
+  s.addEventListener('pointerenter', () => Sfx.note());
+  s.addEventListener('pointerdown', () => { Sfx.unlock(); Sfx.clunk(); if(!calm) s.animate([{scale:'1 1'},{scale:'1.28 .74'},{scale:'.86 1.2'},{scale:'1.08 .95'},{scale:'1 1'}], {duration:560, easing:'ease-out'}); });
+});
+/* hover taps, and real press/release sounds like a keyboard key */
+const tickTargets = '.btn,.tab,.card,.way,.switch button,.thumbs button,.ib';
+if(fineHover) document.addEventListener('pointerover', e => {
+  const el = e.target.closest(tickTargets);
+  if(el && !el.contains(e.relatedTarget)) Sfx.tick();
+});
+const pressSel = '.btn,.card,.way,.tab,.switch button,.thumbs button,.ib,.snd,.zone';
+let pressed = null;
+document.addEventListener('pointerdown', e => { const el = e.target.closest(pressSel); if(!el) return; Sfx.unlock(); pressed = el; Sfx.down(el.classList.contains('card') ? 1.15 : 1); });
+addEventListener('pointerup', () => { if(pressed){ Sfx.up(pressed.classList.contains('card') ? 1.15 : 1); pressed = null; } });
+addEventListener('pointercancel', () => { pressed = null; });
+document.addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && !e.repeat && document.activeElement && document.activeElement.matches(pressSel)) Sfx.down(); });
+document.addEventListener('keyup', e => { if((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches(pressSel)) Sfx.up(); });
+/* switching tabs: the cards deal back in, one after another */
+tabs.forEach(t => t.addEventListener('click', () => {
+  const vis = cards.filter(k => !k.hidden);
+  Sfx.patter(Math.min(vis.length, 8));
+  if(!calm) vis.forEach((k, i) => k.animate([{opacity:0, transform:'translateY(22px) scale(.9)'}, {opacity:1, transform:'none'}], {duration:480, delay:Math.min(i, 12) * 35, easing:'cubic-bezier(.34,1.5,.5,1)', fill:'backwards'}));
+}));
+/* viewer whoosh */
+const _show = dlg.showModal.bind(dlg);
+dlg.showModal = () => { Sfx.open(); _show(); };
+dlg.addEventListener('close', () => Sfx.close());
+document.addEventListener('keydown', e => { if(dlg.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) Sfx.tick(); });
+
 /* discord copy */
 const toast = $('toast'); let tt;
 $('discord').onclick = async () => {
   let msg = 'Discord: rockrye';
   try{ await navigator.clipboard.writeText('rockrye'); msg = 'Copied rockrye'; $('dc').textContent = 'copied!'; }catch{}
+  Sfx.ding();
   toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt);
   tt = setTimeout(() => { toast.classList.remove('show'); $('dc').textContent = 'copy'; }, 1800);
 };
