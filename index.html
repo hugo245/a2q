@@ -40,7 +40,8 @@ button{font:inherit;color:inherit}
 .btn.alt{background:var(--cream)}
 /* playful motion */
 h1.d{display:flex;gap:.02em;cursor:default;user-select:none}
-h1.d span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.8,.5,1);animation:pop-in .7s cubic-bezier(.34,1.7,.5,1) both;animation-delay:calc(var(--i)*.09s + .1s)}
+h1.d span{display:inline-block;opacity:0;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
+body.entered h1.d span{opacity:1;animation:pop-in .8s cubic-bezier(.34,1.6,.5,1) both;animation-delay:calc(var(--i)*.1s + .2s)}
 h1.d span:hover{transform:translateY(-14px) scale(1.14) rotate(var(--rot,-6deg))}
 h1.d:hover span:not(:hover){transform:scale(.96)}
 @keyframes pop-in{from{opacity:0;transform:translateY(40px) scale(.5) rotate(-10deg)}}
@@ -68,6 +69,44 @@ h2.d:hover{transform:scale(1.04) rotate(-1deg)}
 .spark{position:fixed;width:20px;height:20px;pointer-events:none;z-index:20;animation:spark 1s ease-out forwards}
 .spark svg{display:block;width:100%;height:100%}
 @keyframes spark{0%{transform:scale(.3);opacity:1}35%{transform:translate(calc(var(--dx)*.7),calc(var(--dy)*.7)) scale(1.15) rotate(70deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(170deg);opacity:0}}
+/* loader + blinder */
+.loader{position:fixed;inset:0;z-index:100}
+.loader.ld-gone{display:none}
+.shade{position:absolute;left:0;right:0;height:50.2%;background:var(--bg);transition:transform 1.05s cubic-bezier(.77,0,.18,1)}
+.shade.top{top:0}.shade.bot{bottom:0}
+.loader.ld-open .shade.top{transform:translateY(-101%)}.loader.ld-open .shade.bot{transform:translateY(101%)}
+.ld-mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1),filter .5s ease}
+.loader.ld-done .ld-mid{opacity:0;transform:scale(.9);filter:blur(8px)}
+.ld-logo{display:flex;gap:.02em;font-family:"Bowlby One",system-ui,sans-serif;font-size:clamp(72px,9vw,120px);line-height:1;color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;
+  text-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 #FF86B4,7px 7px 0 #FF86B4}
+.ld-logo span{display:inline-block;opacity:0;animation:ld-pop .6s cubic-bezier(.34,1.7,.5,1) forwards;animation-delay:calc(var(--i)*.09s + .05s)}
+@keyframes ld-pop{0%{opacity:0;transform:translateY(30px) scale(.6)}100%{opacity:1;transform:none}}
+.ld-logo.jump span{animation:ld-jump .5s cubic-bezier(.34,1.6,.5,1) both;animation-delay:calc(var(--i)*.05s);opacity:1}
+@keyframes ld-jump{40%{transform:translateY(-16px) scale(1.06,.94)}75%{transform:translateY(2px) scale(.97,1.04)}}
+.ld-bar{position:relative;width:min(260px,64vw);height:22px;border:3px solid var(--ink);border-radius:12px;background:#2C1836;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.ld-bar b{position:absolute;inset:0 auto 0 0;width:var(--f,0%);border-right:3px solid var(--ink);border-radius:0 8px 8px 0;
+  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px),linear-gradient(90deg,#E52E70,#FF9449);background-size:22.6px 22.6px,100% 100%;animation:ld-stripes .6s linear infinite}
+@keyframes ld-stripes{to{background-position:22.6px 0,0 0}}
+.ld-pct{font-weight:800;font-size:14px;letter-spacing:.06em;color:rgba(255,244,220,.7);font-variant-numeric:tabular-nums}
+.blind{position:absolute;left:50%;top:50%;width:0;height:4px;translate:-50% -50%;opacity:0;border-radius:4px;background:var(--cream)}
+.loader.ld-line .blind{width:100%;opacity:1;transition:width .75s cubic-bezier(.65,0,.35,1),opacity .2s}
+.loader.ld-open .blind{opacity:0;transition:opacity .35s ease}
+/* entrance: everything fades in soft, out of a slight blur */
+.enter{opacity:0;transform:translateY(26px);filter:blur(10px)}
+body.entered .enter{opacity:1;transform:none;filter:blur(0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s),transform 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s),filter 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.frame.enter{transform:translateY(30px) scale(.94)}
+body.entered .frame.enter{transform:none}
+/* music button */
+.mus{position:fixed;right:18px;bottom:80px;z-index:8;width:50px;height:50px;border-radius:14px;cursor:pointer;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.mus:hover{transform:translate(-2px,-2px) rotate(4deg)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq i{width:4px;height:5px;border-radius:2px;background:var(--ink);transition:height .3s}
+.mus.playing .eq i{animation:eq 1s ease-in-out infinite}
+.mus.playing .eq i:nth-child(2){animation-delay:-.35s}.mus.playing .eq i:nth-child(3){animation-delay:-.7s}
+.mus[aria-pressed="false"] .eq i{background:#B9A9BE}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+.snd,.mus{opacity:0;transition:opacity .8s ease 1.2s,transform .45s cubic-bezier(.34,1.9,.5,1),scale .45s cubic-bezier(.34,1.9,.5,1)}
+body.entered .snd,body.entered .mus{opacity:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* hero */
@@ -210,22 +249,28 @@ dialog[open]{animation:fade .2s ease-out}
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="shade top"></div><div class="shade bot"></div>
+  <div class="ld-mid"><div class="ld-logo" id="ld-logo"><span style="--i:0">a</span><span style="--i:1">2</span><span style="--i:2">q</span></div><div class="ld-bar"><b id="ld-fill"></b></div><div class="ld-pct" id="ld-pct">0%</div></div>
+  <div class="blind"></div>
+</div>
+<noscript><style>.loader{display:none}.enter,.snd,.mus{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 
 <header class="hero">
-  <div class="rays" aria-hidden="true"></div>
-  <div class="halftone" aria-hidden="true"></div>
-  <div class="bits" aria-hidden="true"><svg class="bit hm" style="left:7%;top:13%;--s:14px" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/></svg><svg class="bit" style="left:39%;top:10%;--s:18px;--dl:-1s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#5FD3C9"/></svg><svg class="bit" style="right:5%;top:15%;--s:24px;--dl:-2s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFFFFF"/></svg><svg class="bit hm" style="left:44%;top:77%;--s:20px;--dl:-.5s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFD9A8"/></svg><svg class="bit" style="right:11%;top:75%;--s:16px;--dl:-2.6s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#8BCB4F"/></svg><svg class="bit hm" style="left:15%;bottom:12%;--s:12px;--dl:-1.6s" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg><svg class="bit hm" style="left:22%;top:30%;--s:12px;--dl:-3s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFC93C"/></svg></div>
+  <div class="rays enter" style="--d:.1s" aria-hidden="true"></div>
+  <div class="halftone enter" style="--d:.25s" aria-hidden="true"></div>
+  <div class="bits enter" style="--d:1s" aria-hidden="true"><svg class="bit hm" style="left:7%;top:13%;--s:14px" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/></svg><svg class="bit" style="left:39%;top:10%;--s:18px;--dl:-1s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#5FD3C9"/></svg><svg class="bit" style="right:5%;top:15%;--s:24px;--dl:-2s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFFFFF"/></svg><svg class="bit hm" style="left:44%;top:77%;--s:20px;--dl:-.5s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFD9A8"/></svg><svg class="bit" style="right:11%;top:75%;--s:16px;--dl:-2.6s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#8BCB4F"/></svg><svg class="bit hm" style="left:15%;bottom:12%;--s:12px;--dl:-1.6s" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg><svg class="bit hm" style="left:22%;top:30%;--s:12px;--dl:-3s" viewBox="0 0 20 20"><path d="M10 0c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10 5.4-.8 9.2-4.6 10-10z" fill="#FFC93C"/></svg></div>
   <div class="wrap">
     <div>
-      <span class="role">3D artist</span>
+      <span class="role enter" style="--d:.1s">3D artist</span>
       <h1 class="d">a2q</h1>
-      <p class="intro">I model <b>stylized props, weapons and vehicles</b> for games in Blender. Chunky shapes, clean topology and a bit of hand-painted charm.</p>
-      <div class="cta">
+      <p class="intro enter" style="--d:.55s">I model <b>stylized props, weapons and vehicles</b> for games in Blender. Chunky shapes, clean topology and a bit of hand-painted charm.</p>
+      <div class="cta enter" style="--d:.7s">
         <a class="btn" href="#work">See my models</a>
         <a class="btn alt" href="#contact">Hire me</a>
       </div>
     </div>
-    <figure class="frame" style="margin:0">
+    <figure class="frame enter" style="margin:0;--d:.35s">
       <div class="cmp" id="cmp">
         <img src="img/cut-clay.webp" width="685" height="716" alt="Stylized scarecrow as an untextured clay model">
         <img class="tex" src="img/cut-textured.webp" width="685" height="716" alt="The same scarecrow, textured">
@@ -314,6 +359,8 @@ dialog[open]{animation:fade .2s ease-out}
   <button class="ib v-next" id="v-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="mus" id="mus" type="button" aria-pressed="true" aria-label="Background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<audio id="bgm" src="audio/heavy-serenade-lofi.mp3" loop preload="none"></audio>
 <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound effects"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 
@@ -387,7 +434,7 @@ const endDrag = () => { if(!dragging()) return; cmp.classList.remove('grabbing')
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev => cmp.addEventListener(ev, endDrag));
 sw.forEach(b => b.onclick = () => { touch(); hideLabel(); setT(b.dataset.to); });
 draw();
-if(!calm) setTimeout(() => { if(!touched){ setT(35); setTimeout(() => { if(!touched) setT(0); }, 1000); } }, 900);
+if(!calm) addEventListener('a2q:entered', () => setTimeout(() => { if(!touched){ setT(35); setTimeout(() => { if(!touched) setT(0); }, 1000); } }, 1500));
 
 /* grid */
 const grid = $('grid');
@@ -454,9 +501,9 @@ const Sfx = (() => {
   try{ on = localStorage.getItem('a2q-sound') !== 'off'; }catch{}
   function build(){
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4;
-    const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 5200; warm.Q.value = 0.5;
-    out = ctx.createGain(); out.gain.value = 1; out.connect(warm).connect(comp).connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = 0.002; comp.release.value = 0.08;
+    const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 7500; warm.Q.value = 0.5;
+    out = ctx.createGain(); out.gain.value = 1.7; out.connect(warm).connect(comp).connect(ctx.destination);
     noise = ctx.createBuffer(1, ctx.sampleRate * 0.25, ctx.sampleRate);
     const d = noise.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
@@ -481,9 +528,11 @@ const Sfx = (() => {
   function key(size = 1, vol = 1, delay = 0){
     if(!ok()) return;
     const t = ctx.currentTime + delay, p = jit(1, .06) / size, v = jit(vol, .12);
-    burst(t, 'bandpass', 420 * p, 3.2, 0.22 * v, 0.045 * size);
+    burst(t, 'bandpass', 520 * p, 2.8, 0.24 * v, 0.045 * size);
+    burst(t, 'bandpass', 1900 * p, 4, 0.07 * v, 0.018 * size);
     thump(t, 170 * p, 0.16 * v, 0.05 * size);
-    burst(t, 'highpass', 3200, 0.7, 0.025 * v, 0.006);
+    burst(t, 'highpass', 3200, 0.7, 0.05 * v, 0.007);
+    dispatchEvent(new CustomEvent('a2q:sfx', {detail: v}));
   }
   return {
     get on(){ return on; },
@@ -522,7 +571,7 @@ if(fineHover) document.addEventListener('pointerover', e => {
   const el = e.target.closest(tickTargets);
   if(el && !el.contains(e.relatedTarget)) Sfx.tick();
 });
-const pressSel = '.btn,.card,.way,.tab,.switch button,.thumbs button,.ib,.snd,.zone';
+const pressSel = '.btn,.card,.way,.tab,.switch button,.thumbs button,.ib,.snd,.mus,.zone';
 let pressed = null;
 document.addEventListener('pointerdown', e => { const el = e.target.closest(pressSel); if(!el) return; Sfx.unlock(); pressed = el; Sfx.down(el.classList.contains('card') ? 1.15 : 1); });
 addEventListener('pointerup', () => { if(pressed){ Sfx.up(pressed.classList.contains('card') ? 1.15 : 1); pressed = null; } });
@@ -540,6 +589,75 @@ const _show = dlg.showModal.bind(dlg);
 dlg.showModal = () => { Sfx.open(); _show(); };
 dlg.addEventListener('close', () => Sfx.close());
 document.addEventListener('keydown', e => { if(dlg.open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) Sfx.tick(); });
+
+/* ---------- loader, blinder and entrance ---------- */
+(() => {
+  const L = $('loader'), fill = $('ld-fill'), pct = $('ld-pct');
+  const enter = () => { document.body.classList.add('entered'); dispatchEvent(new Event('a2q:entered')); };
+  if(calm){ L.classList.add('ld-gone'); enter(); return; }
+  const waits = [document.fonts ? document.fonts.ready : Promise.resolve(),
+    ...['img/cut-clay.webp','img/cut-textured.webp'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; }))];
+  let loaded = 0, shown = 0; const t0 = performance.now(), MIN = 1500;
+  waits.forEach(p => p.then(() => loaded++));
+  setTimeout(() => { loaded = waits.length; }, 5000); // never hang
+  (function run(){
+    const byTime = Math.min(1, (performance.now() - t0) / MIN), target = Math.min(loaded / waits.length, byTime) * 100;
+    shown += (target - shown) * 0.12; if(target - shown < 0.4) shown = target;
+    fill.style.setProperty('--f', shown.toFixed(1) + '%');
+    pct.textContent = Math.round(shown) + '%';
+    if(shown < 100) return requestAnimationFrame(run);
+    $('ld-logo').classList.add('jump');
+    setTimeout(() => L.classList.add('ld-done'), 520);
+    setTimeout(() => L.classList.add('ld-line'), 880);
+    setTimeout(() => { L.classList.add('ld-open'); enter(); }, 1600);
+    setTimeout(() => L.classList.add('ld-gone'), 2800);
+  })();
+})();
+/* scroll reveal: sections fade up out of a soft blur as they come into view */
+(() => {
+  if(calm || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('.head, .comms h2, .box, .contact h2, .contact .wrap > p, .way, .card')];
+  items.forEach(el => { el.style.opacity = 0; });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el);
+    const sibs = [...el.parentElement.children].filter(c => !c.hidden), i = Math.max(0, sibs.indexOf(el)) % 3;
+    el.style.opacity = '';
+    el.animate([{opacity:0, transform:'translateY(34px)', filter:'blur(8px)'}, {opacity:1, transform:'none', filter:'blur(0)'}],
+      {duration:1000, delay:i * 90, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+  }), {rootMargin:'0px 0px -10% 0px'});
+  items.forEach(el => io.observe(el));
+  // a card that a filter shows before it was ever revealed must not stay invisible
+  tabs.forEach(t => t.addEventListener('click', () => cards.forEach(k => { if(k.style.opacity === '0'){ k.style.opacity = ''; io.unobserve(k); } })));
+})();
+/* ---------- background music: fades in, loops, pauses when the tab is hidden ---------- */
+(() => {
+  const a = $('bgm'), btn = $('mus'), MAX = 0.2;
+  let want = true, fadeT = 0, base = 0, duck = 1, duckT = 0;
+  const apply = () => { a.volume = Math.max(0, Math.min(1, base * duck)); };
+  try{ want = localStorage.getItem('a2q-music') !== 'off'; }catch{}
+  const ui = () => { btn.setAttribute('aria-pressed', want); btn.classList.toggle('playing', want && !a.paused); };
+  function fadeTo(v, ms, then){
+    cancelAnimationFrame(fadeT); const from = base, t0 = performance.now();
+    (function f(){ const k = Math.min(1, (performance.now() - t0) / ms); base = from + (v - from) * (k * k * (3 - 2 * k)); apply(); if(k < 1) fadeT = requestAnimationFrame(f); else then && then(); })();
+  }
+  function start(){ if(!want || !a.paused) return; base = 0; apply(); const p = a.play(); if(p) p.then(() => { fadeTo(MAX, 2500); ui(); }).catch(() => {}); }
+  function stop(){ fadeTo(0, 600, () => { a.pause(); ui(); }); }
+  a.addEventListener('play', ui); a.addEventListener('pause', ui);
+  // duck the music for a moment whenever a sound effect plays, so the clicks sit on top
+  addEventListener('a2q:sfx', e => {
+    if(a.paused) return;
+    cancelAnimationFrame(duckT); duck = Math.min(duck, 1 - Math.min(0.45, 0.3 + (e.detail || 0) * 0.15)); apply();
+    const t0 = performance.now(), from = duck;
+    (function rel(){ const k = Math.min(1, (performance.now() - t0 - 60) / 320); duck = k <= 0 ? from : from + (1 - from) * k; apply(); if(k < 1) duckT = requestAnimationFrame(rel); })();
+  });
+  btn.addEventListener('click', () => { if(want && a.paused && a.currentTime === 0){ start(); return; } want = !want; try{ localStorage.setItem('a2q-music', want ? 'on' : 'off'); }catch{} want ? start() : stop(); ui(); });
+  addEventListener('a2q:entered', () => setTimeout(start, 400)); // works if the browser allows it
+  const firstGesture = e => { if(e.target.closest && e.target.closest('#mus')) return; start(); removeEventListener('pointerdown', firstGesture); removeEventListener('keydown', firstGesture); };
+  addEventListener('pointerdown', firstGesture); addEventListener('keydown', firstGesture);
+  document.addEventListener('visibilitychange', () => { if(document.hidden){ if(!a.paused) fadeTo(0, 400, () => a.pause()); } else if(want && a.currentTime > 0) start(); });
+  ui();
+})();
 
 /* discord copy */
 const toast = $('toast'); let tt;
